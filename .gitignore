@@ -1,4 +1,4 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
@@ -9,6 +9,7 @@ run10_*/
 results_run*.zip
 *.csv
 !analysis/*.csv
-tables/
+/tables/
 /figures/
-data/
+/data/
+/results/

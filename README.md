@@ -53,9 +53,11 @@ At run time, `C(x) = { g : 1 − p̂(g | x) ≤ τ_g }`. A singleton set is acte
 ```bash
 git clone https://github.com/alirezamohamadiam/SubMax-CP.git
 cd SubMax-CP
-pip install -e .
+pip install -e .                          # the method only (numpy)
 python examples/quickstart.py
 ```
+
+To run the experiments and tests, install the extras: `pip install -e ".[experiments,test]"`. Alternatively, `pip install -r requirements.txt` installs the same dependencies without installing the package.
 
 ```
                                       benign   port_scan  ping_sweep   vuln_scan   escalated
@@ -86,40 +88,44 @@ The method is post-hoc and model-agnostic: it changes only the family thresholds
 
 ## Reproducing the paper
 
-All numbers, tables and figures of the paper come from the experiment scripts in `experiments/`, which are kept **exactly as they were run**. The `submaxcp` package is a clean re-implementation of the same calibration rule, and `tests/test_submaxcp.py` checks that it reproduces the experiment code's thresholds exactly.
+Every number, table and figure of the paper comes from the scripts in `experiments/`, which are kept **exactly as they were run**. The `submaxcp` package re-implements the same calibration rule, and the tests check that it gives identical thresholds.
 
-### 1. Data
+**Full step-by-step guide: [`docs/REPRODUCING.md`](docs/REPRODUCING.md)** · [Run on Kaggle](docs/REPRODUCING.md#option-a-running-on-kaggle) · [Run locally (Bash / PowerShell)](docs/REPRODUCING.md#option-b-running-locally)
 
-Obtain the three public benchmarks from their providers:
+**1. Get the datasets.** The paper's notebooks use these Kaggle copies:
 
-| Dataset | Reference |
-|---|---|
-| CICIoMT2024 | Dadkhah et al., *Internet of Things* 28 (2024) 101351 |
-| CICIoT2023 | Neto et al., *Sensors* 23 (13) (2023) 5941 |
-| Edge-IIoTset | Ferrag et al., *IEEE Access* 10 (2022) 40281–40306 |
-
-The scripts detect the CSV files automatically under `/kaggle/input`. Paths can be overridden with environment variables (`TRAIN_PATH`, `TEST_PATH`, `CIOT_SEARCH_ROOT`, `EDGE_FILE`).
-
-### 2. Run the experiments (CPU only)
-
-| Notebook / script | What it produces | Paper |
+| Dataset | Kaggle slug | Files read by the scripts |
 |---|---|---|
-| `experiments/kaggle/run10_all_datasets.ipynb` (runs `run10_robustness.py`) | 3 classifiers × 2 scores × 4 α × 3 seeds × 7 methods × 2 calibration designs, all three datasets | Tables 3–5, Figs. 2–5 |
-| `experiments/kaggle/run9_all_datasets.ipynb` (runs `run9_baselines.py`) | LightGBM baseline comparison at α = 0.05 | first comparison with clustered CP |
-| `experiments/supplementary/run3_extension.py` | leakage audit: IAT ablation, duplicates, split-shift analysis | Section 5.2 |
-| `experiments/supplementary/iat_per_file_local.py` | decodes the IAT capture clock per CSV file | Section 5.2 |
-| `experiments/supplementary/run4b_chronological.py` | time-ordered calibration from the decoded capture time | Section 6.6 |
+| CICIoMT2024 | `amineipad/cic-iomt-dataset-2024` | `train_iomt.csv`, `test_iomt.csv` |
+| CICIoT2023 | `himadri07/ciciot2023` | pre-split CSVs; the test file name must contain `test` |
+| Edge-IIoTset | `mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot` | `DNN-EdgeIIoT-dataset.csv` |
 
-Each notebook writes a zip with one `run10_<dataset>/` folder per dataset. Run 10 takes about 40 minutes for CICIoMT2024 on a 4-core CPU, and less for the other two datasets.
+**2. Run the experiments** (CPU only), with either option:
 
-### 3. Tables and figures
+- **Kaggle:** import `experiments/kaggle/run10_all_datasets.ipynb`, attach the three datasets, then *Save & Run All*. This takes about 40 / 26 / 5 minutes for CICIoMT2024 / CICIoT2023 / Edge-IIoTset. Download `results_run10_ALL.zip` at the end.
+- **Locally:**
+
+  ```bash
+  DATASET=edge EDGE_SEARCH_ROOT=data/edge_iiotset OUT_DIR10=results/run10_edge python experiments/run10_robustness.py
+  ```
+
+  Repeat for `ciciomt` (set `TRAIN_PATH` / `TEST_PATH`) and `ciciot` (set `CIOT_SEARCH_ROOT`). PowerShell commands and the full list of environment variables are in the guide.
+
+**3. Build the tables and figures:**
 
 ```bash
-pip install -r requirements.txt
 cd analysis
-python make_tables.py  --results <folder with run10_ciciomt/, run10_ciciot/, run10_edge/> --out ../tables
-python make_figures.py --results <same folder> --out ../figures
+python make_tables.py  --results ../results --out ../tables
+python make_figures.py --results ../results --out ../figures
 ```
+
+| Script | Paper |
+|---|---|
+| `experiments/run10_robustness.py` | Tables 3–5, Figs. 2–5 |
+| `experiments/run9_baselines.py` | first LightGBM comparison with clustered CP |
+| `experiments/supplementary/run3_extension.py` | leakage audit, weighted CP (Section 5.2, Table S5 note) |
+| `experiments/supplementary/iat_per_file_local.py` | IAT capture clock per official CSV file (Section 5.2) |
+| `experiments/supplementary/run4b_chronological.py` | time-ordered calibration (Section 6.6, Tables S5–S6) |
 
 ## Leakage control
 
@@ -144,7 +150,13 @@ SubMax-CP/
 │   └── supplementary/        # leakage audit, IAT decoding, time-ordered analysis
 ├── analysis/                 # tables and figures from the experiment outputs
 ├── tests/                    # equivalence with the experiment code + validity checks
-└── docs/figures/             # figures of the paper
+├── docs/
+│   ├── REPRODUCING.md        # step-by-step reproduction guide (Kaggle and local)
+│   └── figures/              # figures of the paper
+├── pyproject.toml            # package metadata and optional dependencies
+├── requirements.txt
+├── CITATION.cff
+└── LICENSE
 ```
 
 ## Tests
