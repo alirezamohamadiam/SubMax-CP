@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper."
+title: "SubMax-CP: sub-type-max conformal prediction for intrusion-detection triage"
+authors:
+  - family-names: Mohammadi
+    given-names: Alireza
+  - family-names: Yavari
+    given-names: Ali
+license: MIT
+repository-code: "https://github.com/alirezamohamadiam/SubMax-CP"
+preferred-citation:
+  type: article
+  title: "Hidden sub-type failures in conformal intrusion detection: Sub-type-max conformal triage with per-attack coverage guarantees for IoT networks"
+  authors:
+    - family-names: Mohammadi
+      given-names: Alireza
+    - family-names: Yavari
+      given-names: Ali
+  year: 2026
+  notes: "Under review"

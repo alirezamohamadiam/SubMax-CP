@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "submaxcp"
+version = "1.0.0"
+description = "Sub-type-max conformal prediction: per-attack coverage guarantees for family-level intrusion-detection triage"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Alireza Mohammadi" }, { name = "Ali Yavari" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+experiments = ["pandas>=1.5", "scikit-learn>=1.2", "lightgbm>=3.3", "matplotlib>=3.6", "tabulate>=0.9"]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["submaxcp"]
