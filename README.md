@@ -4,8 +4,11 @@
 
 ### Per-attack coverage guarantees for conformal intrusion-detection triage
 
-*Hidden sub-type failures in conformal intrusion detection: Sub-type-max conformal triage with per-attack coverage guarantees for IoT networks*
+[*Hidden sub-type failures in conformal intrusion detection: Sub-type-max conformal triage with per-attack coverage guarantees for IoT networks*](https://arxiv.org/abs/2612.31686)
 
+**[Read the Paper (PDF)](https://arxiv.org/pdf/2612.31686)** · **[arXiv:2612.31686](https://arxiv.org/abs/2612.31686)**
+
+[![arXiv](https://img.shields.io/badge/arXiv-2612.31686-b31b1b)](https://arxiv.org/abs/2612.31686)
 ![Python](https://img.shields.io/badge/python-3.9%2B-1F4E9C)
 ![License: MIT](https://img.shields.io/badge/license-MIT-1F4E9C)
 ![Tests](https://img.shields.io/badge/tests-12%20passed-3C6E2F)
@@ -170,12 +173,14 @@ The tests check (i) threshold equivalence with `experiments/run10_robustness.py`
 ## Citation
 
 ```bibtex
-@article{mohammadi2026submaxcp,
-  title   = {Hidden sub-type failures in conformal intrusion detection: Sub-type-max conformal triage
-             with per-attack coverage guarantees for IoT networks},
-  author  = {Mohammadi, Alireza and Yavari, Ali},
-  year    = {2026},
-  note    = {Under review}
+@misc{mohammadi2026hiddensubtypefailuresconformal,
+      title={Hidden sub-type failures in conformal intrusion detection: Sub-type-max conformal triage with per-attack coverage guarantees for IoT networks},
+      author={Alireza Mohammadi and Ali Yavari},
+      year={2026},
+      eprint={2612.31686},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2612.31686},
 }
 ```
 
